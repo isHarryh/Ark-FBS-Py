@@ -75,7 +75,7 @@ jobs:
       - name: Trigger Compile
         if: steps.check.outputs.has_update == 'true'
         run: |
-          if ! gh workflow run Compile.yml --ref main; then
+          if ! gh workflow run Compile.yml --repo "$GITHUB_REPOSITORY" --ref main; then
             echo "::error::Failed to dispatch Compile workflow."
             exit 1
           fi
